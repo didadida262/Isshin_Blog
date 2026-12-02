@@ -98,11 +98,5 @@ API 和 Postgres 都在 Docker 里。容器启动先跑 `alembic upgrade head`�
 
 本机 `.venv` 别跟着 SFTP 上传，小文件一堆又慢又没用，镜像里会自己装依赖。
 
-## 还没做的
-
-- access 吊销（登出后短窗口内仍可用）
-- 刷新令牌按设备/数量限制
-- 注册防刷、邮箱验证
-- HTTPS（当前是公网 IP + 80）
 
 眼下这条链路已经跑通：密码 bcrypt 入库，双 token 发会话，受保护路由统一验 Bearer，公网可以注册登录进站。后面把 chat、judge 迁过来，同样挂鉴权依赖就行。
